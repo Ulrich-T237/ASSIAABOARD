@@ -11,6 +11,7 @@
 //   GET  /api/config  → public config (WhatsApp CTA details)
 
 const http = require('http')
+const outbox = require('./outbox')
 const fs = require('fs')
 const path = require('path')
 const crypto = require('crypto')
@@ -201,6 +202,21 @@ function startServer() {
             ...sessions.stats(),
             brain: brain.status().workingModel || brain.status().configuredModel,
             pages: knowledge.pagesInfo().length,
+          })
+        }
+        if (pathname === '/api/requests') {
+          const token = process.env.REQUESTS_TOKEN || 'assiaa-sim-2026'
+          const url = new URL(req.url, 'http://localhost')
+          if (url.searchParams.get('token') !== token) return json(res, 401, { error: 'bad token' })
+          if (url.searchParams.get('format') === 'csv') {
+            res.writeHead(200, { 'content-type': 'text/csv; charset=utf-8' })
+            return res.end(outbox.csv())
+          }
+          const list = outbox.records()
+          return json(res, 200, {
+            count: list.length,
+            notify: Boolean(String(process.env.NOTIFY_URL || '').trim()),
+            records: list,
           })
         }
         if (pathname === '/api/config') {

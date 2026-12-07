@@ -9,6 +9,7 @@ const sessions = require('./session')
 const { detectLang, isGreeting, isCancel } = require('./lang')
 const greeting = require('./greeting')
 const flows = require('./flows')
+const outbox = require('./outbox')
 const brain = require('./brain')
 
 /** Build a wa.me link with a pre-filled message. */
@@ -118,6 +119,8 @@ async function handle(sessionId, text) {
       )
       // best-effort trace on the server (no database needed)
       console.log(`[web] ${result.saved.kind} ${rec.ref} — ${rec.name || rec.city || 'anon'} — ${rec.product || rec.description || ''}`)
+      // the same outbox as the Facebook Worker: Sheet + email to the desk
+      outbox.onSaved(result.saved.kind, rec, 'Site web').catch(() => {})
     }
 
     sessions.push(session, 'user', raw)
