@@ -37,9 +37,9 @@ const FLOW_DEFS = {
     },
     done: {
       fr: (r) =>
-        `C’est noté ✅\n\nVotre demande de devis est enregistrée sous la référence *${r}* et part vers les conseillers AGC. Un conseiller vous recontacte sur ce numéro pour le tarif exact 🌟`,
+        `C’est noté ✅\n\nVotre demande de devis est enregistrée sous la référence *${r}* et part vers les conseillers AGC. Un conseiller vous recontacte rapidement pour le tarif exact 🌟`,
       en: (r) =>
-        `All set ✅\n\nYour quote request is recorded as *${r}* and sent to the AGC counsellors. A counsellor will call you back on this number for the exact price 🌟`,
+        `All set ✅\n\nYour quote request is recorded as *${r}* and sent to the AGC counsellors. A counsellor will contact you shortly for the exact price 🌟`,
     },
   },
   sinistre: {
