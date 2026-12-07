@@ -225,7 +225,10 @@
 
   var sessionId = localStorage.getItem("assiaa.session") || null;
   var busy = false;
-  var lang = localStorage.getItem("assiaa.lang") || "fr";
+  /* First visit: follow the visitor's browser language instead of forcing French. */
+  var storedLang = localStorage.getItem("assiaa.lang");
+  var browserLang = (navigator.language || navigator.userLanguage || "fr").toLowerCase();
+  var lang = storedLang || (browserLang.indexOf("en") === 0 ? "en" : "fr");
 
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -303,6 +306,36 @@
       .then(function(r){ return r.json().catch(function(){ return {}; }); });
   }
 
+  /* The chips follow the question: nobody should have to guess that "passer" is allowed. */
+  var CHIP_SETS = [
+    { test: /passer|\bskip\b/i, chips: [["⏭️ Passer", "passer"]] },
+    { test: /quel type d.assurance|which type of insurance/i, chips: [["🚗 Auto", "auto"], ["🏥 Santé", "santé"], ["✈️ Voyage", "voyage"], ["🏠 MRH", "mrh"], ["🚚 Transport", "transport"]] },
+    { test: /quel est votre nom|votre nom et prénom|your name/i, chips: [] },
+    { test: /quelle ville|which city/i, chips: [] }
+  ];
+  var DEFAULT_CHIPS = [["💬 Devis", "6"], ["🚨 Déclarer un sinistre", "7"], ["🏥 Santé", "2"], ["📍 Nos agences", "9"], ["🕒 Horaires", "10"]];
+
+  function setChips(list){
+    var el = document.getElementById("chips");
+    if (!el) return;
+    el.innerHTML = "";
+    (list || []).forEach(function(c){
+      var b = document.createElement("button");
+      b.className = "chip";
+      b.setAttribute("data-send", c[1]);
+      b.textContent = c[0];
+      el.appendChild(b);
+    });
+    el.style.display = (list && list.length) ? "" : "none";
+  }
+
+  function chipsFor(text){
+    for (var i = 0; i < CHIP_SETS.length; i++) {
+      if (CHIP_SETS[i].test.test(text)) return CHIP_SETS[i].chips;
+    }
+    return DEFAULT_CHIPS;
+  }
+
   function renderReplies(data){
     hideTyping();
     (data.replies || []).forEach(function(t){
@@ -310,6 +343,8 @@
       addBubble(t, "assistant");
     });
     applyLang(data.lang);
+    var replies = data.replies || [];
+    setChips(chipsFor(replies.length ? String(replies[replies.length - 1]) : ""));
     // One card, only when it matters: a completed devis/sinistre, or a reply
     // that actually invites the visitor to continue on WhatsApp.
     // No WhatsApp card inside the thread: the one permanent button under the
@@ -366,5 +401,6 @@
   });
 })();
 </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a664998eba501640',t:'MTc5NjY1NzcyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a664998eba501640',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
