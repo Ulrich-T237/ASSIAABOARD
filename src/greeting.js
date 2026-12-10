@@ -182,7 +182,7 @@ function answerTopic(n, lang) {
         `📞 ${info.phones.join(' — ')}`,
         `📧 ${info.email}`,
         '',
-        'Dites-moi si vous avez besoin d’autre chose 🙂',
+        'Dites-moi si vous avez besoin d’autre chose 🙂 Pour un devis, tapez *6* ; pour un sinistre, tapez *7*.',
       ].join('\n')
     }
     return [
@@ -194,7 +194,7 @@ function answerTopic(n, lang) {
       `📞 ${info.phones.join(' — ')}`,
       `📧 ${info.email}`,
       '',
-      'Tell me if you need anything else 🙂',
+      'Tell me if you need anything else 🙂 For a quote, type *6*; for a claim, type *7*.',
     ].join('\n')
   }
 
@@ -206,7 +206,7 @@ function answerTopic(n, lang) {
         '',
         digest,
         '',
-        'Dans quelle ville êtes-vous ? Je vous oriente vers l’Espace Clients le plus proche 🙂',
+        'Dans quelle ville êtes-vous ? Je vous oriente vers l’Espace Clients le plus proche 🙂\n\nBesoin d’un devis ? Tapez *6*, je m’occupe du reste.',
       ].join('\n')
     }
     return [

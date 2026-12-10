@@ -86,6 +86,7 @@
 
   .typing{align-self:flex-start; display:flex; gap:5px; padding:13px 15px; background:#fff;
     border:1px solid var(--line); border-radius:var(--radius); border-bottom-left-radius:5px}
+  .typing.slow{font-size:12.5px; color:#7A8699; padding:11px 14px}
   .typing i{width:7px; height:7px; border-radius:50%; background:#B9C9DE; animation:blink 1.2s infinite}
   .typing i:nth-child(2){animation-delay:.18s}
   .typing i:nth-child(3){animation-delay:.36s}
@@ -103,6 +104,11 @@
   .chips{display:flex; gap:7px; padding:2px 14px 8px; overflow-x:auto; flex:0 0 auto;
     background:#F7F9FD; scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
+  .hint{color:#8b93a1; font-size:13px; text-align:center; padding:28px 18px; line-height:1.5}
+  .langtog{display:flex; gap:2px; background:rgba(255,255,255,.15); border-radius:9px; padding:2px; flex:0 0 auto}
+  .langtog button{border:0; background:transparent; color:#DCE8FA; font:600 11px/1 inherit;
+    padding:6px 8px; border-radius:7px; cursor:pointer; letter-spacing:.5px}
+  .langtog button.on{background:#fff; color:#123A6B}
   .chip{flex:0 0 auto; background:#fff; border:1px solid var(--line); color:var(--navy);
     border-radius:999px; padding:7px 12px; font-size:.78rem; font-weight:600; cursor:pointer;
     transition:border-color .15s, background .15s}
@@ -171,6 +177,10 @@
     <div class="head-ava">
       <img src="/avatar-96.png" alt="ASSIAA">
       <span class="dot"></span>
+    </div>
+    <div class="langtog" id="langtog" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
     </div>
     <div class="head-txt">
       <b>ASSIAA</b>
@@ -263,13 +273,26 @@
     scrollDown();
   }
 
+  var typingTimer = null;
   function showTyping(){
+    hideTyping();
     var el = document.createElement("div");
     el.className = "typing"; el.id = "typing";
     el.innerHTML = "<i></i><i></i><i></i>";
     thread.appendChild(el); scrollDown();
+    // Free Render instances sleep: after 4 s, say it instead of leaving dots forever.
+    typingTimer = setTimeout(function(){
+      var t = document.getElementById("typing");
+      if (!t) return;
+      t.className = "typing slow";
+      t.textContent = lang === "en" ? "Waking up… a few more seconds 🙂" : "Je me réveille… encore quelques secondes 🙂";
+    }, 4000);
   }
-  function hideTyping(){ var el = document.getElementById("typing"); if (el) el.remove(); }
+  function hideTyping(){
+    clearTimeout(typingTimer);
+    var el = document.getElementById("typing");
+    if (el) el.remove();
+  }
 
   function waUrl(text){
     return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text || WA_OPENER);
@@ -292,11 +315,21 @@
     lang = l;
     localStorage.setItem("assiaa.lang", l);
     var en = l === "en";
-    waMainLabel.textContent = "Continuer sur WhatsApp";
+    waMainLabel.textContent = en ? "Continue on WhatsApp" : "Continuer sur WhatsApp";
     input.placeholder = en ? "Write your message…" : "Écrivez votre message…";
     headStatus.innerHTML = en
       ? '<i>Online</i> — replies in a few seconds'
       : '<i>En ligne</i> — répond en quelques secondes';
+    // everything already on screen follows the language, not only the next reply
+    var tog = document.getElementById("langtog");
+    if (tog) [].forEach.call(tog.querySelectorAll("button"), function(b){
+      b.className = b.getAttribute("data-lang") === l ? "on" : "";
+    });
+    var hint = document.getElementById("assiaa-hint");
+    if (hint) hint.textContent = en
+      ? "Ask your question — ASSIAA answers in a few seconds."
+      : "Posez votre question — ASSIAA vous répond en quelques secondes.";
+    setChips(lastChips || DEFAULT_CHIPS);
   }
 
   function setBusy(v){ busy = v; sendBtn.disabled = v; if (v) showTyping(); else hideTyping(); }
@@ -307,23 +340,38 @@
   }
 
   /* The chips follow the question: nobody should have to guess that "passer" is allowed. */
+  /* Chips follow the question AND the language: [fr label, en label, what to send] */
   var CHIP_SETS = [
-    { test: /passer|\bskip\b/i, chips: [["⏭️ Passer", "passer"]] },
-    { test: /quel type d.assurance|which type of insurance/i, chips: [["🚗 Auto", "auto"], ["🏥 Santé", "santé"], ["✈️ Voyage", "voyage"], ["🏠 MRH", "mrh"], ["🚚 Transport", "transport"]] },
-    { test: /quel est votre nom|votre nom et prénom|your name/i, chips: [] },
-    { test: /quelle ville|which city/i, chips: [] }
+    { test: /passer|\bskip\b/i, chips: [["⏭️ Passer", "⏭️ Skip", "passer"]] },
+    { test: /quel type d.assurance|which type of insurance/i, chips: [
+      ["🚗 Auto", "🚗 Motor", "auto"], ["🏥 Santé", "🏥 Health", "santé"],
+      ["✈️ Voyage", "✈️ Travel", "voyage"], ["🏠 MRH", "🏠 Home", "mrh"], ["🚚 Transport", "🚚 Transport", "transport"]] },
+    { test: /votre nom et prénom|your name/i, chips: [] },
+    { test: /quelle ville|which city/i, chips: [] },
+    { test: /numéro de téléphone|phone or whatsapp/i, chips: [["⏭️ Passer", "⏭️ Skip", "passer"]] }
   ];
-  var DEFAULT_CHIPS = [["💬 Devis", "6"], ["🚨 Déclarer un sinistre", "7"], ["🏥 Santé", "2"], ["📍 Nos agences", "9"], ["🕒 Horaires", "10"]];
+  var DEFAULT_CHIPS = [
+    ["💬 Devis", "💬 Get a quote", "6"],
+    ["🚨 Déclarer un sinistre", "🚨 File a claim", "7"],
+    ["🏥 Santé", "🏥 Health", "2"],
+    ["📍 Nos agences", "📍 Our branches", "9"],
+    ["🕒 Horaires", "🕒 Hours", "10"]
+  ];
+
+  function chipLabel(c){ return lang === "en" ? c[1] : c[0]; }
+
+  var lastChips = null;
 
   function setChips(list){
+    if (list) lastChips = list;
     var el = document.getElementById("chips");
     if (!el) return;
     el.innerHTML = "";
     (list || []).forEach(function(c){
       var b = document.createElement("button");
       b.className = "chip";
-      b.setAttribute("data-send", c[1]);
-      b.textContent = c[0];
+      b.setAttribute("data-send", c[2]);
+      b.textContent = chipLabel(c);
       el.appendChild(b);
     });
     el.style.display = (list && list.length) ? "" : "none";
@@ -356,7 +404,7 @@
     addBubble(text, "user");
     input.value = ""; input.style.height = "auto";
     setBusy(true);
-    post("/api/chat", {sessionId: sessionId, text: text})
+    post("/api/chat", {sessionId: sessionId, text: text, lang: lang})
       .then(function(data){
         setBusy(false);
         if (data.sessionId) { sessionId = data.sessionId; localStorage.setItem("assiaa.session", sessionId); }
@@ -374,13 +422,30 @@
   waMain.href = waUrl();
   waMain.addEventListener("click", function(){ this.href = waUrl(); });
 
-  post("/api/start", {sessionId: sessionId, lang: lang})
-    .then(function(data){
-      if (data.sessionId) { sessionId = data.sessionId; localStorage.setItem("assiaa.session", sessionId); }
-      setBusy(false);
-      renderReplies(data);
-    })
-    .catch(function(){ addBubble("ASSIAA n’arrive pas à démarrer 😔 — rechargez la page dans un instant.", "assistant"); });
+  /* She does not greet first: the visitor speaks, then she answers.
+     A discreet hint replaces the automatic greeting. */
+  (function showHint(){
+    var box = document.getElementById("thread") || document.getElementById("messages");
+    if (!box) return;
+    var d = document.createElement("div");
+    d.className = "hint";
+    d.id = "assiaa-hint";
+    d.textContent = lang === "en"
+      ? "Ask your question — ASSIAA answers in a few seconds."
+      : "Posez votre question — ASSIAA vous répond en quelques secondes.";
+    box.appendChild(d);
+  })();
+
+
+  (function wireToggle(){
+    var tog = document.getElementById("langtog");
+    if (!tog) return;
+    tog.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-lang]");
+      if (!b) return;
+      applyLang(b.getAttribute("data-lang"));
+    });
+  })();
 
   form.addEventListener("submit", function(e){ e.preventDefault(); send(input.value); });
   input.addEventListener("keydown", function(e){
@@ -401,6 +466,5 @@
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a664998eba501640',t:'MTc5NjY1NzcyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a664998eba501640',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

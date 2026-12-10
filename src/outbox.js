@@ -38,6 +38,7 @@ function humanRecord(kind, r, channel) {
           `Réf : ${r.ref}`,
           `Produit : ${r.product || '—'}`,
           `Nom : ${r.name || '—'}`,
+          `Tél : ${r.phone || '—'}`,
           `Ville : ${r.city || '—'}`,
           r.notes ? `Détail : ${r.notes}` : null,
         ]
@@ -45,6 +46,7 @@ function humanRecord(kind, r, channel) {
           '🚨 Nouvelle déclaration de sinistre',
           `Réf : ${r.ref}`,
           `Description : ${r.description || '—'}`,
+          `Tél : ${r.phone || '—'}`,
           `Ville : ${r.city || '—'}`,
           `Contrat : ${r.policy || '—'}`,
         ]

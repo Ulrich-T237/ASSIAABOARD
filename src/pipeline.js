@@ -42,6 +42,7 @@ function isEspaceIntent(text) {
 function start(sessionId, lang) {
   const session = sessions.getOrCreate(sessionId)
   const useLang = lang === 'en' ? 'en' : useLangOrDetected(session)
+  session.lang = useLang          // sticky: a number or a one-word answer must not drop us back to French
   session.flow = null
   const replies = greeting.greetingBundle(useLang)
   sessions.push(session, 'assistant', replies.join('\n'))
@@ -56,12 +57,16 @@ function useLangOrDetected(session) {
  * Handle one user message.
  * @returns {{ sessionId:string, replies:string[], lang:'fr'|'en', wa?:object, acted:string }}
  */
-async function handle(sessionId, text) {
+async function handle(sessionId, text, opts = {}) {
   const session = sessions.getOrCreate(sessionId)
   const raw = String(text || '').trim()
   if (!raw) return { sessionId: session.id, replies: [], lang: session.lang, acted: 'empty' }
 
-  let lang = detectLang(raw, session.lang)
+  const detected = detectLang(raw, session.lang)
+  // The visitor's explicit choice (FR/EN button) wins — unless the message itself
+  // is clearly written in the other language.
+  let lang = detected !== session.lang ? detected : (opts.lang === 'en' || opts.lang === 'fr' ? opts.lang : detected)
+
 
   /* 1) THE SCRIPT — any greeting → full intro + menu (fresh start) */
   const g = isGreeting(raw)
@@ -73,6 +78,10 @@ async function handle(sessionId, text) {
     sessions.push(session, 'assistant', replies.join('\n'))
     return { sessionId: session.id, replies, lang, acted: 'greeting', wa: waPayload() }
   }
+
+  // A number ("4"), a city or a single word carries no language signal:
+  // the conversation must keep the language it started in.
+  session.lang = lang
 
   /* 2) Cancellation */
   if (isCancel(raw)) {
@@ -91,6 +100,11 @@ async function handle(sessionId, text) {
     sessions.push(session, 'assistant', replies.join('\n'))
     return { sessionId: session.id, replies, lang, acted: 'cancel' }
   }
+
+  /* A bare menu number always means the menu — even in the middle of a flow.
+     Without this, clicking a chip while a wizard is open feeds « 7 » into the
+     « which product? » question and the visitor is stuck. */
+  if (session.flow && /^\s*(?:10|[1-9])\s*$/.test(raw)) session.flow = null
 
   /* 3) A running flow collects its next answer */
   if (session.flow && flows.FLOW_DEFS[session.flow.type]) {
@@ -140,6 +154,26 @@ async function handle(sessionId, text) {
     return { sessionId: session.id, replies, lang, acted: 'menu', wa: waPayload() }
   }
   if (choice != null) {
+    // Products are answered by the brain, not by raw excerpts of the French site:
+    // it keeps the answer in the customer's language and reads like a person.
+    const TOPIC_ASK = {
+      1: { fr: 'Parle-moi de l’assurance automobile AGC.', en: 'Tell me about AGC motor insurance.' },
+      2: { fr: 'Parle-moi de l’assurance santé AGC.', en: 'Tell me about AGC health insurance.' },
+      3: { fr: 'Parle-moi de l’assurance voyage AGC.', en: 'Tell me about AGC travel insurance.' },
+      4: { fr: 'Parle-moi de l’assurance MRH habitation AGC.', en: 'Tell me about AGC home (MRH) insurance.' },
+      5: { fr: 'Quels autres produits AGC propose-t-elle ?', en: 'What other products does AGC offer?' },
+      8: { fr: 'Parle-moi de la carte santé AGC.', en: 'Tell me about the AGC health card.' },
+    }
+    if (TOPIC_ASK[choice]) {
+      // The synthetic question carries its own language instruction: the knowledge
+      // base is in French, so without it the answer drifts back to French.
+      const ask = (lang === 'en' ? 'Answer in English, one short WhatsApp-style message, and end with ONE simple next step (a quote, option 6). ' : 'Réponds en français, en un seul message court façon WhatsApp, et termine par UNE proposition simple (un devis, option 6). ')
+        + TOPIC_ASK[choice][lang === 'en' ? 'en' : 'fr']
+      const reply = await brain.chat({ history: sessions.recent(session, 24), userText: ask, lang })
+      sessions.push(session, 'user', raw)
+      sessions.push(session, 'assistant', reply)
+      return { sessionId: session.id, replies: [reply], lang, acted: 'menu', wa: waPayload() }
+    }
     const reply = greeting.answerTopic(choice, lang)
     sessions.push(session, 'user', raw)
     sessions.push(session, 'assistant', reply)

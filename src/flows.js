@@ -1,5 +1,7 @@
 'use strict'
 
+const cfg = require('./config')
+
 // Conversational flows: 6 = devis (quote request for a counsellor to price),
 // 7 = sinistre (loss declaration recorded for AGC), Espace Clients (private
 // contracts — she asks the city like a person).
@@ -15,7 +17,7 @@ function ref(prefix) {
 
 const FLOW_DEFS = {
   devis: {
-    steps: ['product', 'name', 'city', 'notes'],
+    steps: ['product', 'name', 'phone', 'city', 'notes'],
     doneRef: 'DEV',
     prompts: {
       product: {
@@ -25,6 +27,10 @@ const FLOW_DEFS = {
       name: {
         fr: 'Merci 🙂 Votre nom et prénom, s’il vous plaît ?',
         en: 'Thank you 🙂 Your first and last name, please?',
+      },
+      phone: {
+        fr: 'Votre numéro de téléphone ou WhatsApp 📱 (pour que le conseiller vous joigne — ou tapez *passer*)',
+        en: 'Your phone or WhatsApp number 📱 (so the counsellor can reach you — or type *skip*)',
       },
       city: {
         fr: 'Et dans quelle ville êtes-vous ? 🏙️',
@@ -37,18 +43,22 @@ const FLOW_DEFS = {
     },
     done: {
       fr: (r) =>
-        `C’est noté ✅\n\nVotre demande de devis est enregistrée sous la référence *${r}* et part vers les conseillers AGC. Un conseiller vous recontacte rapidement pour le tarif exact 🌟`,
+        `C’est noté ✅\n\nVotre demande de devis est enregistrée sous la référence *${r}* et transmise aux conseillers AGC. Un conseiller vous recontacte rapidement pour le tarif exact 🌟\n\n${handover('fr', r)}`,
       en: (r) =>
-        `All set ✅\n\nYour quote request is recorded as *${r}* and sent to the AGC counsellors. A counsellor will contact you shortly for the exact price 🌟`,
+        `All set ✅\n\nYour quote request is recorded as *${r}* and sent to the AGC counsellors. A counsellor will contact you shortly for the exact price 🌟\n\n${handover('en', r)}`,
     },
   },
   sinistre: {
-    steps: ['description', 'city', 'policy'],
+    steps: ['description', 'phone', 'city', 'policy'],
     doneRef: 'SIN',
     prompts: {
       description: {
         fr: 'Je suis désolée que cela vous arrive 🙏 Décrivez le sinistre en quelques mots *(quoi, quand, où)* :',
         en: 'I’m sorry this happened to you 🙏 Please describe the loss in a few words *(what, when, where)*:',
+      },
+      phone: {
+        fr: 'Votre numéro de téléphone ou WhatsApp 📱 *(ou tapez *passer*)*',
+        en: 'Your phone or WhatsApp number 📱 *(or type *skip*)*',
       },
       city: {
         fr: 'Dans quelle ville ? 🏙️ *(ou tapez *passer*)*',
@@ -61,9 +71,9 @@ const FLOW_DEFS = {
     },
     done: {
       fr: (r) =>
-        `C’est enregistré ✅\n\nVotre déclaration est transmise à AGC sous la référence *${r}*. Un conseiller vous contacte pour la suite de la prise en charge. Courage à vous 🤝`,
+        `C’est enregistré ✅\n\nVotre déclaration est transmise à AGC sous la référence *${r}*. Un conseiller vous contacte pour la suite de la prise en charge. Courage à vous 🤝\n\n${handover('fr', r)}`,
       en: (r) =>
-        `It’s recorded ✅\n\nYour declaration has been forwarded to AGC under reference *${r}*. A counsellor will contact you to take it from there. Hang in there 🤝`,
+        `It’s recorded ✅\n\nYour declaration has been forwarded to AGC under reference *${r}*. A counsellor will contact you to take it from there. Hang in there 🤝\n\n${handover('en', r)}`,
     },
   },
   espace: {
@@ -93,6 +103,34 @@ function currentPrompt(flow, lang) {
   if (flow.step >= def.steps.length) return null
   const step = def.steps[flow.step]
   return def.prompts[step][lang !== 'en' ? 'fr' : 'en']
+}
+
+/* ------------------------------------------------------------------ handover */
+
+/**
+ * The closing line of every request, whatever the channel:
+ * WhatsApp for photos and voice notes, the phone for a human being.
+ */
+function handover(lang, ref) {
+  const fr = lang !== 'en'
+  const opener = fr
+    ? `Bonjour ASSIAA 👋 Je viens de ${cfg.CHANNEL === 'web' ? 'votre site' : 'Messenger'}. Ma demande : ${ref || ''}`
+    : `Hello ASSIAA 👋 I'm coming from ${cfg.CHANNEL === 'web' ? 'your website' : 'Messenger'}. My request: ${ref || ''}`
+  const wa = `https://wa.me/${cfg.ASSIAA_WHATSAPP}?text=${encodeURIComponent(opener.trim())}`
+  if (cfg.CHANNEL === 'whatsapp') {
+    return fr
+      ? `📎 Vous pouvez compléter ici : envoyez-moi une *photo* ou une *note vocale*, je la lis.\n☎️ Pour parler à un conseiller humain, appelez le ${cfg.HUMAN_PHONE} — moi, je réponds ici par écrit, en vocal et en photo.`
+      : `📎 You can add details right here: send me a *photo* or a *voice note*, I can read them.\n☎️ To speak to a human advisor, call ${cfg.HUMAN_PHONE} — I answer here by text, voice note and photo.`
+  }
+  if (cfg.CHANNEL === 'messenger') {
+    return fr
+      ? `📎 Pour m'envoyer une photo ou une note vocale, continuez avec moi sur WhatsApp : ${wa}\n☎️ Pour parler à un conseiller humain, appelez le ${cfg.HUMAN_PHONE} — moi, je réponds par écrit, en vocal et en photo.`
+      : `📎 To send me a photo or a voice note, continue with me on WhatsApp: ${wa}\n☎️ To speak to a human advisor, call ${cfg.HUMAN_PHONE} — I answer by text, voice note and photo.`
+  }
+  // web: the panel already shows the WhatsApp button, so no raw URL in the bubble
+  return fr
+    ? `📎 Pour envoyer une photo ou une note vocale, continuez avec moi sur *WhatsApp* (bouton ci-dessous) — votre demande y est déjà résumée.\n☎️ Pour parler à un conseiller humain, appelez le ${cfg.HUMAN_PHONE} — moi, je réponds par écrit, en vocal et en photo.`
+    : `📎 To send a photo or a voice note, continue with me on *WhatsApp* (button below) — your request is already summarised there.\n☎️ To speak to a human advisor, call ${cfg.HUMAN_PHONE} — I answer by text, voice note and photo.`
 }
 
 /**
@@ -128,7 +166,7 @@ function advance(flow, text, lang, chatId, phone) {
     const record = {
       ref: r,
       chatId,
-      phone: phone || null,
+      phone: flow.data.phone || phone || null,
       lang,
       product: flow.data.product || (flow.type === 'sinistre' ? '' : ''),
       name: flow.data.name || '',

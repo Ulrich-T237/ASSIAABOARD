@@ -44,6 +44,14 @@ module.exports = {
   // "AGCGI" style allow-list: who may call the API from a browser (comma separated, "*" = any)
   ALLOWED_ORIGINS: (process.env.ALLOWED_ORIGINS || '*').split(',').map((s) => s.trim()).filter(Boolean),
 
+  /* ---------------------------------------------------------------- réseau AGC */
+  // Which ASSIAA is this build? Used in the handover texts and in every record.
+  CHANNEL: process.env.CHANNEL || 'web',        // 'whatsapp' | 'messenger' | 'web'
+  // A human advisor answers phone calls; ASSIAA answers text, voice notes and photos.
+  HUMAN_PHONE: process.env.HUMAN_PHONE || '+237 233 43 89 38',
+  ASSIAA_WHATSAPP: process.env.WHATSAPP_NUMBER || '237683708003',
+  SUPPORT_EMAIL: 'agc@agc-assurances.com',
+
   DATA_DIR: path.join(__dirname, '..', 'data'),
   PAGES_DIR: path.join(__dirname, '..', 'data', 'pages'),
   CACHE_META: path.join(__dirname, '..', 'data', 'site-cache.json'),

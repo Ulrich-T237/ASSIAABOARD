@@ -104,12 +104,20 @@ Trésorerie disponible à la hauteur de notre engagement aux règlements rapides
 Marge de solvabilité très confortable de 296,04 %
 Tout savoir à propos de AGC
 Nos actualités
+- Assurance Commerce
+Assurance Commerce AGC : protégez votre stock et préservez votre activité dès 30 000 FCFA
+25 novembre 2026
+Read More
+- Non classifié(e)
+RC CHEF DE FAMILLE
+18 novembre 2026
+Read More
 - Non classifié(e)
 La Carte Rose CEMAC numérique : à quoi sert-elle ?
 16 novembre 2026
 Read More
 - Non classifié(e)
-AGC Centrafrique témoigne son soutien aux représentants des Fauves U-20 lors de la remise du don à Bangui, le 4 novembre 2026.
+GC Centrafrique témoigne son soutien aux représentants des Fauves U-20 lors de la remise du don à Bangui, le 4 novembre 2026
 9 novembre 2026
 Read More
 - CONFORMITES
@@ -137,14 +145,6 @@ Read More
 - Célébration
 1er Mai
 28 juin 2026
-Read More
-- Célébration
-Journée mondiale de la culture africaine : célébrer notre identité, nos talents et notre héritage collectif
-19 juin 2026
-Read More
-- Certification
-La conformité chez AGC : une exigence fondée sur la rigueur, la transparence et l’engagement au quotidien
-19 juin 2026
 Read More
 NOS CONSEILS
 OBTENIR UN DEVIS GRATUITEMENT ET SANS ENGAGEMENT

@@ -1,73 +1,73 @@
 {
   "seededAt": "2026-11-06T00:00:00.000Z",
-  "lastAttempt": "2026-11-18T08:38:31.885Z",
-  "lastOk": "2026-11-18T10:03:50.124Z",
+  "lastAttempt": "2026-12-08T14:04:53.311Z",
+  "lastOk": "2026-12-09T13:53:47.769Z",
   "pages": {
     "/": {
       "url": "https://agc-assurances.com/",
       "file": "index.md",
       "title": "AGC Assurances — accueil",
-      "fetchedAt": "2026-11-18T08:38:33.377Z"
+      "fetchedAt": "2026-12-08T14:04:53.654Z"
     },
     "/a-propos/": {
       "url": "https://agc-assurances.com/a-propos/",
       "file": "a-propos.md",
       "title": "À propos d’AGC",
-      "fetchedAt": "2026-11-18T08:38:34.016Z"
+      "fetchedAt": "2026-12-08T14:04:54.075Z"
     },
     "/contact/": {
       "url": "https://agc-assurances.com/contact/",
       "file": "contact.md",
       "title": "Contact & agences",
-      "fetchedAt": "2026-11-18T10:03:50.124Z"
+      "fetchedAt": "2026-12-09T13:53:47.769Z"
     },
     "/assurance-auto/": {
       "url": "https://agc-assurances.com/assurance-auto/",
       "file": "assurance-auto.md",
       "title": "Assurance automobile",
-      "fetchedAt": "2026-11-18T08:38:38.017Z"
+      "fetchedAt": "2026-12-08T14:04:54.922Z"
     },
     "/assurance-sante-2/": {
       "url": "https://agc-assurances.com/assurance-sante-2/",
       "file": "assurance-sante.md",
       "title": "Assurance santé & carte santé",
-      "fetchedAt": "2026-11-18T08:38:39.742Z"
+      "fetchedAt": "2026-12-08T14:04:55.344Z"
     },
     "/assurance-voyage-2/": {
       "url": "https://agc-assurances.com/assurance-voyage-2/",
       "file": "assurance-voyage.md",
       "title": "Assurance voyage",
-      "fetchedAt": "2026-11-18T08:38:41.467Z"
+      "fetchedAt": "2026-12-08T14:04:55.764Z"
     },
     "/assurance-multirisques/": {
       "url": "https://agc-assurances.com/assurance-multirisques/",
       "file": "assurance-multirisques.md",
       "title": "Assurance multirisques (MRH)",
-      "fetchedAt": "2026-11-18T08:38:42.649Z"
+      "fetchedAt": "2026-12-08T14:04:56.184Z"
     },
     "/assurance-transport-2/": {
       "url": "https://agc-assurances.com/assurance-transport-2/",
       "file": "assurance-transport.md",
       "title": "Assurance transport",
-      "fetchedAt": "2026-11-18T08:38:43.556Z"
+      "fetchedAt": "2026-12-08T14:04:56.606Z"
     },
     "/responsabilite-civile/": {
       "url": "https://agc-assurances.com/responsabilite-civile/",
       "file": "rc-chef-famille.md",
       "title": "Responsabilité civile — chef de famille",
-      "fetchedAt": "2026-11-18T08:38:44.197Z"
+      "fetchedAt": "2026-12-08T14:04:57.068Z"
     },
     "/responsabilite-civile-du-chef-entreprise/": {
       "url": "https://agc-assurances.com/responsabilite-civile-du-chef-entreprise/",
       "file": "rc-chef-entreprise.md",
       "title": "Responsabilité civile — chef d’entreprise",
-      "fetchedAt": "2026-11-18T08:38:44.834Z"
+      "fetchedAt": "2026-12-08T14:04:57.487Z"
     },
     "/risques-techniques/": {
       "url": "https://agc-assurances.com/risques-techniques/",
       "file": "risques-techniques.md",
       "title": "Risques techniques",
-      "fetchedAt": "2026-11-18T08:38:45.473Z"
+      "fetchedAt": "2026-12-08T14:04:57.909Z"
     }
   },
   "seededBy": "initial seed from the public site https://agc-assurances.com/ (fetched at build time)"

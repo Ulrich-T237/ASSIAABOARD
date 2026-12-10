@@ -141,7 +141,8 @@ async function handleStart(req, res, body) {
 async function handleChat(req, res, body) {
   const text = String(body.text || '').slice(0, 1500)
   if (!text.trim()) return json(res, 400, { error: 'empty message' })
-  const out = await pipeline.handle(body.sessionId, text)
+  const lang = body.lang === 'en' ? 'en' : body.lang === 'fr' ? 'fr' : undefined
+  const out = await pipeline.handle(body.sessionId, text, { lang })
   json(res, 200, out)
 }
 
