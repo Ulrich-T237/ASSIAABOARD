@@ -48,9 +48,12 @@ module.exports = {
   // Which ASSIAA is this build? Used in the handover texts and in every record.
   CHANNEL: process.env.CHANNEL || 'web',        // 'whatsapp' | 'messenger' | 'web'
   // A human advisor answers phone calls; ASSIAA answers text, voice notes and photos.
-  HUMAN_PHONE: process.env.HUMAN_PHONE || '+237 233 43 89 38',
+  HUMAN_PHONE: process.env.HUMAN_PHONE || '+237 683 70 80 03',
   ASSIAA_WHATSAPP: process.env.WHATSAPP_NUMBER || '237683708003',
   SUPPORT_EMAIL: 'agc@agc-assurances.com',
+  // A human adviser answers calls on the same number, during office hours only.
+  HUMAN_HOURS_FR: 'lun–ven 8h–18h, sam 9h–13h',
+  HUMAN_HOURS_EN: 'Mon–Fri 8am–6pm, Sat 9am–1pm',
 
   DATA_DIR: path.join(__dirname, '..', 'data'),
   PAGES_DIR: path.join(__dirname, '..', 'data', 'pages'),

@@ -119,18 +119,18 @@ function handover(lang, ref) {
   const wa = `https://wa.me/${cfg.ASSIAA_WHATSAPP}?text=${encodeURIComponent(opener.trim())}`
   if (cfg.CHANNEL === 'whatsapp') {
     return fr
-      ? `📎 Vous pouvez compléter ici : envoyez-moi une *photo* ou une *note vocale*, je la lis.\n☎️ Pour parler à un conseiller humain, appelez le ${cfg.HUMAN_PHONE} — moi, je réponds ici par écrit, en vocal et en photo.`
+      ? `📎 Vous pouvez compléter ici : envoyez-moi une *photo* ou une *note vocale*, je la lis.\n☎️ Besoin d'un conseiller humain ? Appelez le ${cfg.HUMAN_PHONE} (${cfg.HUMAN_HOURS_FR}). Sur WhatsApp, c'est moi qui réponds : écrit, vocal et photo.`
       : `📎 You can add details right here: send me a *photo* or a *voice note*, I can read them.\n☎️ To speak to a human advisor, call ${cfg.HUMAN_PHONE} — I answer here by text, voice note and photo.`
   }
   if (cfg.CHANNEL === 'messenger') {
     return fr
-      ? `📎 Pour m'envoyer une photo ou une note vocale, continuez avec moi sur WhatsApp : ${wa}\n☎️ Pour parler à un conseiller humain, appelez le ${cfg.HUMAN_PHONE} — moi, je réponds par écrit, en vocal et en photo.`
-      : `📎 To send me a photo or a voice note, continue with me on WhatsApp: ${wa}\n☎️ To speak to a human advisor, call ${cfg.HUMAN_PHONE} — I answer by text, voice note and photo.`
+      ? `📎 Pour m'envoyer une photo ou une note vocale, continuez avec moi sur WhatsApp : ${wa}\n   (votre demande y est déjà écrite, appuyez simplement sur envoyer)\n☎️ Besoin d'un conseiller humain ? Appelez le ${cfg.HUMAN_PHONE} (${cfg.HUMAN_HOURS_FR}). Sur WhatsApp, c'est moi qui réponds : écrit, vocal et photo.`
+      : `📎 To send me a photo or a voice note, continue with me on WhatsApp: ${wa}\n   (your request is already written, just press send)\n☎️ Need a human adviser? Call ${cfg.HUMAN_PHONE} (${cfg.HUMAN_HOURS_EN}). On WhatsApp I'm the one answering: text, voice note and photo.`
   }
   // web: the panel already shows the WhatsApp button, so no raw URL in the bubble
   return fr
-    ? `📎 Pour envoyer une photo ou une note vocale, continuez avec moi sur *WhatsApp* (bouton ci-dessous) — votre demande y est déjà résumée.\n☎️ Pour parler à un conseiller humain, appelez le ${cfg.HUMAN_PHONE} — moi, je réponds par écrit, en vocal et en photo.`
-    : `📎 To send a photo or a voice note, continue with me on *WhatsApp* (button below) — your request is already summarised there.\n☎️ To speak to a human advisor, call ${cfg.HUMAN_PHONE} — I answer by text, voice note and photo.`
+    ? `📎 Pour envoyer une photo ou une note vocale, continuez avec moi sur *WhatsApp* (bouton ci-dessous) : votre demande y est déjà écrite, appuyez sur envoyer.\n☎️ Besoin d'un conseiller humain ? Appelez le ${cfg.HUMAN_PHONE} (${cfg.HUMAN_HOURS_FR}). Sur WhatsApp, c'est moi qui réponds : écrit, vocal et photo.`
+    : `📎 To send a photo or a voice note, continue with me on *WhatsApp* (button below): your request is already written, just press send.\n☎️ Need a human adviser? Call ${cfg.HUMAN_PHONE} (${cfg.HUMAN_HOURS_EN}). On WhatsApp I'm the one answering: text, voice note and photo.`
 }
 
 /**

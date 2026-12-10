@@ -294,7 +294,11 @@
     if (el) el.remove();
   }
 
+  /* The permanent button must carry the request the server just built.
+     Until now it always sent the bare opener — that is why WhatsApp arrived empty. */
+  var lastWaUrl = null;
   function waUrl(text){
+    if (!text && lastWaUrl) return lastWaUrl;
     return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text || WA_OPENER);
   }
 
@@ -391,6 +395,7 @@
       addBubble(t, "assistant");
     });
     applyLang(data.lang);
+    if (data.wa && data.wa.url) { lastWaUrl = data.wa.url; waMain.href = lastWaUrl; }
     var replies = data.replies || [];
     setChips(chipsFor(replies.length ? String(replies[replies.length - 1]) : ""));
     // One card, only when it matters: a completed devis/sinistre, or a reply
@@ -420,7 +425,10 @@
   }
 
   waMain.href = waUrl();
-  waMain.addEventListener("click", function(){ this.href = waUrl(); });
+  waMain.addEventListener("click", function(){
+    // always rebuild from the freshest request, never from the bare opener
+    this.href = waUrl();
+  });
 
   /* She does not greet first: the visitor speaks, then she answers.
      A discreet hint replaces the automatic greeting. */

@@ -1,7 +1,7 @@
 {
   "seededAt": "2026-11-06T00:00:00.000Z",
   "lastAttempt": "2026-12-08T14:04:53.311Z",
-  "lastOk": "2026-12-09T13:53:47.769Z",
+  "lastOk": "2026-12-10T10:11:20.057Z",
   "pages": {
     "/": {
       "url": "https://agc-assurances.com/",
@@ -19,13 +19,13 @@
       "url": "https://agc-assurances.com/contact/",
       "file": "contact.md",
       "title": "Contact & agences",
-      "fetchedAt": "2026-12-09T13:53:47.769Z"
+      "fetchedAt": "2026-12-10T10:11:20.057Z"
     },
     "/assurance-auto/": {
       "url": "https://agc-assurances.com/assurance-auto/",
       "file": "assurance-auto.md",
       "title": "Assurance automobile",
-      "fetchedAt": "2026-12-08T14:04:54.922Z"
+      "fetchedAt": "2026-12-10T10:09:44.256Z"
     },
     "/assurance-sante-2/": {
       "url": "https://agc-assurances.com/assurance-sante-2/",
@@ -37,7 +37,7 @@
       "url": "https://agc-assurances.com/assurance-voyage-2/",
       "file": "assurance-voyage.md",
       "title": "Assurance voyage",
-      "fetchedAt": "2026-12-08T14:04:55.764Z"
+      "fetchedAt": "2026-12-10T10:10:41.280Z"
     },
     "/assurance-multirisques/": {
       "url": "https://agc-assurances.com/assurance-multirisques/",

@@ -1,19 +1,16 @@
-ASSIAA — fichiers du site, à la racine du dépôt
+ASSIAA — fichiers du site, à la RACINE du dépôt
 ================================================
+1. Décompressez : fichiers nus + dossiers src/, public/, data/, scripts/.
+2. Ouvrez le dossier, Ctrl+A.
+3. https://github.com/Ulrich-T237/ASSIAABOARD/upload/main  → glissez la sélection.
+   Les chemins doivent afficher /src/… et /public/… — jamais /ASSIAABOARD/src/…
+4. Commit changes → Render → ASSIAABOARD → Manual Deploy → Deploy latest commit.
 
-IMPORTANT
-  Ce zip ne contient AUCUN dossier englobant. Quand vous le décompressez, vous obtenez
-  les fichiers et les dossiers « nus » : index.js, package.json, src/, public/, data/…
-
-MISE EN LIGNE / UPLOAD
-  1. Décompressez le zip (clic droit → Extraire tout).
-  2. Ouvrez le dossier obtenu, puis faites Ctrl+A (tout sélectionner : fichiers ET dossiers).
-  3. Ouvrez : https://github.com/Ulrich-T237/ASSIAABOARD/upload/main
-  4. Glissez la sélection dans la page. Les chemins doivent afficher « /src/… », « /public/… »,
-     JAMAIS « /ASSIAABOARD/src/… ».
-  5. « Commit changes ».
-  6. Render → ASSIAABOARD → Manual Deploy → Deploy latest commit.
-
-SI VOUS VOYEZ /ASSIAABOARD/… DANS LA LISTE
-  Ne commitez pas. Cliquez sur l'onglet « Code » pour quitter la page : rien n'est enregistré
-  tant que vous n'avez pas cliqué « Commit changes ».
+CE QUI CHANGE
+  • Le bouton WhatsApp transporte la demande complète (réf, produit, nom, téléphone, ville).
+    Avant, il n'envoyait qu'un bonjour vide.
+  • Texte exact : « votre demande y est déjà écrite, appuyez sur envoyer ».
+  • Un seul numéro : +237 683 70 80 03 — ASSIAA sur WhatsApp, un conseiller humain au
+    téléphone pendant les heures de bureau (lun–ven 8h–18h, sam 9h–13h).
+  • Plus de salutation automatique · langue stable + boutons FR/EN · puces qui suivent la
+    question · options 1–5 et 8 par le cerveau · téléphone demandé pour le rappel.
