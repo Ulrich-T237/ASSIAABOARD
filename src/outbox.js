@@ -17,10 +17,10 @@ const RECORDS = [] // dernier recours si le POST échoue : la demande reste list
 /** Quel bureau doit recevoir cette demande ? */
 function deskOf(rec) {
   const s = String((rec && (rec.product || rec.description || '')) || '').toLowerCase()
-  if (/auto|v[eé]hic|moto|flotte|remorque/.test(s)) return 'Auto'
-  if (/sant|maladie|carte|hospital/.test(s)) return 'Santé'
-  if (/voyage|travel|assistance|rapatriement/.test(s)) return 'Voyage'
-  if (/mrh|habitation|maison|incendie|d[eé]g[aâ]t/.test(s)) return 'MRH'
+  if (/auto|v[eé]hic|moto|flotte|remorque|car\b|motor|vehicle/.test(s)) return 'Auto'
+  if (/sant|maladie|carte|hospital|health|medical|m[eé]dical/.test(s)) return 'Santé'
+  if (/voyage|travel|assistance|rapatriement|trip/.test(s)) return 'Voyage'
+  if (/mrh|habitation|maison|incendie|d[eé]g[aâ]t|home|house|property/.test(s)) return 'MRH'
   return 'Autres'
 }
 

@@ -1,7 +1,7 @@
 {
   "seededAt": "2026-11-06T00:00:00.000Z",
   "lastAttempt": "2026-12-08T14:04:53.311Z",
-  "lastOk": "2026-12-10T10:11:20.057Z",
+  "lastOk": "2026-12-10T10:28:03.216Z",
   "pages": {
     "/": {
       "url": "https://agc-assurances.com/",
@@ -19,7 +19,7 @@
       "url": "https://agc-assurances.com/contact/",
       "file": "contact.md",
       "title": "Contact & agences",
-      "fetchedAt": "2026-12-10T10:11:20.057Z"
+      "fetchedAt": "2026-12-10T10:28:03.216Z"
     },
     "/assurance-auto/": {
       "url": "https://agc-assurances.com/assurance-auto/",

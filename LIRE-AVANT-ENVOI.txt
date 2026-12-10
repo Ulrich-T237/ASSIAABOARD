@@ -1,16 +1,16 @@
 ASSIAA — fichiers du site, à la RACINE du dépôt
 ================================================
-1. Décompressez : fichiers nus + dossiers src/, public/, data/, scripts/.
-2. Ouvrez le dossier, Ctrl+A.
-3. https://github.com/Ulrich-T237/ASSIAABOARD/upload/main  → glissez la sélection.
-   Les chemins doivent afficher /src/… et /public/… — jamais /ASSIAABOARD/src/…
-4. Commit changes → Render → ASSIAABOARD → Manual Deploy → Deploy latest commit.
+1. Décompressez, ouvrez le dossier, Ctrl+A.
+2. https://github.com/Ulrich-T237/ASSIAABOARD/upload/main → glissez la sélection.
+   Chemins attendus : /src/… et /public/… (jamais /ASSIAABOARD/src/…)
+3. Commit changes → Render → ASSIAABOARD → Manual Deploy → Deploy latest commit.
 
-CE QUI CHANGE
+CE QUI CHANGE DANS CETTE VERSION
+  • Les puces envoient la valeur DANS LA LANGUE de la conversation : « Health » envoie
+    « health », plus « santé ». Et le produit est enregistré en français pour AGC
+    (« health » → « Santé », « motor » → « Automobile », « home » → « MRH Habitation »).
   • Le bouton WhatsApp transporte la demande complète (réf, produit, nom, téléphone, ville).
-    Avant, il n'envoyait qu'un bonjour vide.
-  • Texte exact : « votre demande y est déjà écrite, appuyez sur envoyer ».
-  • Un seul numéro : +237 683 70 80 03 — ASSIAA sur WhatsApp, un conseiller humain au
-    téléphone pendant les heures de bureau (lun–ven 8h–18h, sam 9h–13h).
-  • Plus de salutation automatique · langue stable + boutons FR/EN · puces qui suivent la
-    question · options 1–5 et 8 par le cerveau · téléphone demandé pour le rappel.
+  • Un seul numéro : +237 683 70 80 03 — ASSIAA sur WhatsApp, conseiller humain au téléphone
+    aux heures de bureau (lun–ven 8h–18h, sam 9h–13h).
+  • Pas de salutation automatique · langue stable + boutons FR/EN · options 1–5 et 8 par le
+    cerveau · téléphone demandé pour le rappel.

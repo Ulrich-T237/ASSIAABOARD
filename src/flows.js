@@ -105,6 +105,21 @@ function currentPrompt(flow, lang) {
   return def.prompts[step][lang !== 'en' ? 'fr' : 'en']
 }
 
+/** The customer may answer in English (« health », « motor »): AGC reads French. */
+const PRODUCT_FR = {
+  motor: 'Automobile', car: 'Automobile', vehicle: 'Automobile', auto: 'Automobile',
+  health: 'Santé', medical: 'Santé', 'health care': 'Santé',
+  travel: 'Voyage', trip: 'Voyage',
+  'home mrh': 'MRH Habitation', home: 'MRH Habitation', house: 'MRH Habitation', property: 'MRH Habitation', mrh: 'MRH Habitation',
+  transport: 'Transport', 'cargo': 'Transport',
+  'rc': 'Responsabilité Civile', 'liability': 'Responsabilité Civile',
+}
+function normalizeProduct(value) {
+  const v = String(value || '').trim()
+  const hit = PRODUCT_FR[v.toLowerCase()]
+  return hit || v
+}
+
 /* ------------------------------------------------------------------ handover */
 
 /**
@@ -168,7 +183,7 @@ function advance(flow, text, lang, chatId, phone) {
       chatId,
       phone: flow.data.phone || phone || null,
       lang,
-      product: flow.data.product || (flow.type === 'sinistre' ? '' : ''),
+      product: normalizeProduct(flow.data.product) || (flow.type === 'sinistre' ? '' : ''),
       name: flow.data.name || '',
       city: flow.data.city || '',
       notes: flow.data.notes || '',

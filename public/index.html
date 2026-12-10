@@ -344,22 +344,27 @@
   }
 
   /* The chips follow the question: nobody should have to guess that "passer" is allowed. */
-  /* Chips follow the question AND the language: [fr label, en label, what to send] */
+  /* [fr label, en label, what to send in FR, what to send in EN]
+     What is SENT must match the language of the conversation: clicking
+     "Health" in an English chat must not write "santé". */
   var CHIP_SETS = [
-    { test: /passer|\bskip\b/i, chips: [["⏭️ Passer", "⏭️ Skip", "passer"]] },
+    { test: /passer|\bskip\b/i, chips: [["⏭️ Passer", "⏭️ Skip", "passer", "skip"]] },
     { test: /quel type d.assurance|which type of insurance/i, chips: [
-      ["🚗 Auto", "🚗 Motor", "auto"], ["🏥 Santé", "🏥 Health", "santé"],
-      ["✈️ Voyage", "✈️ Travel", "voyage"], ["🏠 MRH", "🏠 Home", "mrh"], ["🚚 Transport", "🚚 Transport", "transport"]] },
+      ["🚗 Auto", "🚗 Motor", "auto", "motor"],
+      ["🏥 Santé", "🏥 Health", "santé", "health"],
+      ["✈️ Voyage", "✈️ Travel", "voyage", "travel"],
+      ["🏠 MRH", "🏠 Home", "mrh", "home mrh"],
+      ["🚚 Transport", "🚚 Transport", "transport", "transport"]] },
     { test: /votre nom et prénom|your name/i, chips: [] },
     { test: /quelle ville|which city/i, chips: [] },
-    { test: /numéro de téléphone|phone or whatsapp/i, chips: [["⏭️ Passer", "⏭️ Skip", "passer"]] }
+    { test: /numéro de téléphone|phone or whatsapp/i, chips: [["⏭️ Passer", "⏭️ Skip", "passer", "skip"]] }
   ];
   var DEFAULT_CHIPS = [
-    ["💬 Devis", "💬 Get a quote", "6"],
-    ["🚨 Déclarer un sinistre", "🚨 File a claim", "7"],
-    ["🏥 Santé", "🏥 Health", "2"],
-    ["📍 Nos agences", "📍 Our branches", "9"],
-    ["🕒 Horaires", "🕒 Hours", "10"]
+    ["💬 Devis", "💬 Get a quote", "6", "6"],
+    ["🚨 Déclarer un sinistre", "🚨 File a claim", "7", "7"],
+    ["🏥 Santé", "🏥 Health", "2", "2"],
+    ["📍 Nos agences", "📍 Our branches", "9", "9"],
+    ["🕒 Horaires", "🕒 Hours", "10", "10"]
   ];
 
   function chipLabel(c){ return lang === "en" ? c[1] : c[0]; }
@@ -374,7 +379,7 @@
     (list || []).forEach(function(c){
       var b = document.createElement("button");
       b.className = "chip";
-      b.setAttribute("data-send", c[2]);
+      b.setAttribute("data-send", lang === "en" ? (c[3] || c[2]) : c[2]);
       b.textContent = chipLabel(c);
       el.appendChild(b);
     });
